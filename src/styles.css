@@ -330,3 +330,7 @@ main { padding-bottom: calc(var(--tabbar) + var(--safe-b) + 8px); }
 
 .code-chip { display: inline-flex; align-items: center; gap: 6px; padding-right: 6px; font-family: ui-monospace, monospace; font-size: 13px; }
 .code-chip button { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #f1f5f9; color: var(--muted); }
+
+/* ---------- mode demo (?demo=1) ---------- */
+.demobar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; background: #fff7ed; color: #7c2d12; border-bottom: 1px solid #fed7aa; font-size: 13px; }
+.demobar button { flex: none; border: 1px solid #c2410c; background: transparent; color: #9a3412; border-radius: 8px; padding: 6px 10px; font-family: inherit; font-size: 13px; font-weight: 600; }

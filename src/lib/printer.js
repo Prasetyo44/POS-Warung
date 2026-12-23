@@ -1,3 +1,4 @@
+import { storeKey } from './demo.js';
 import { rp, num, fmtDateTime } from './utils.js';
 import { isNative, PosPrinter, bytesToBase64 } from './native.js';
 
@@ -161,7 +162,7 @@ async function connect(device) {
 export async function pairBluetooth() {
   if (!bluetoothSupported()) throw new Error('Browser ini tidak mendukung Bluetooth. Gunakan Chrome di Android, atau pilih metode RawBT.');
   const device = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: SERVICES });
-  localStorage.setItem('pos.btName', device.name || '');
+  localStorage.setItem(storeKey('pos.btName'), device.name || '');
   return connect(device);
 }
 
@@ -170,7 +171,7 @@ async function ensureConnected() {
   if (bt.device) return void (await connect(bt.device));
   // coba sambung ulang ke printer yang pernah dipasangkan (jika browser mendukung)
   if (navigator.bluetooth?.getDevices) {
-    const name = localStorage.getItem('pos.btName');
+    const name = localStorage.getItem(storeKey('pos.btName'));
     const list = await navigator.bluetooth.getDevices();
     const d = list.find((x) => x.name === name) || list[0];
     if (d) return void (await connect(d));

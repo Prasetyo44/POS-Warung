@@ -1,9 +1,13 @@
 import { render } from 'preact';
 import { App } from './app.jsx';
 import './styles.css';
+import { db } from './lib/db.js';
+import { isDemo, siapkanDemo } from './lib/demo.js';
 import { isNative } from './lib/native.js';
 
-render(<App />, document.getElementById('app'));
+siapkanDemo(db)
+  .catch(() => {})
+  .then(() => render(<App />, document.getElementById('app')));
 
 window.addEventListener('beforeinstallprompt', (e) => {
   e.preventDefault();
@@ -15,4 +19,4 @@ if ('serviceWorker' in navigator && import.meta.env.PROD && !isNative) {
 }
 
 // minta penyimpanan permanen supaya data tidak dihapus otomatis oleh browser
-navigator.storage?.persist?.().catch(() => {});
+if (!isDemo) navigator.storage?.persist?.().catch(() => {});

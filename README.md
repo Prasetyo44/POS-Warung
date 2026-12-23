@@ -4,6 +4,7 @@ Aplikasi kasir (Point of Sale) untuk warung, toko kelontong, dan minimarket keci
 
 **Unduh APK Android:** https://github.com/Prasetyo44/POS-Warung/releases/latest
 **Versi web (tanpa instal APK):** https://prasetyo44.github.io/POS-Warung/
+**Demo dengan data contoh:** https://prasetyo44.github.io/POS-Warung/?demo=1 (database terpisah, tidak menyentuh data toko)
 
 ## Fitur
 

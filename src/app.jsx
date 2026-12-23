@@ -8,6 +8,8 @@ import { Menu, Pengaturan } from './pages/Menu.jsx';
 import { Transaksi } from './pages/Transaksi.jsx';
 import { Kasbon } from './pages/Kasbon.jsx';
 import { Kas } from './pages/Kas.jsx';
+import { db } from './lib/db.js';
+import { isDemo, siapkanDemo } from './lib/demo.js';
 
 const TABS = [
   ['kasir', 'cart', 'Kasir'],
@@ -19,6 +21,19 @@ const TABS = [
 const SUB = { transaksi: Transaksi, kasbon: Kasbon, kas: Kas, pengaturan: Pengaturan };
 
 const readHash = () => location.hash.replace(/^#\/?/, '') || 'kasir';
+
+function DemoBar() {
+  const reset = async () => {
+    await siapkanDemo(db, { paksa: true });
+    location.reload();
+  };
+  return (
+    <div class="demobar">
+      <span><b>Mode demo.</b> Semua data contoh dan hanya tersimpan di browser ini.</span>
+      <button onClick={reset}>Ulangi dari awal</button>
+    </div>
+  );
+}
 
 export function App() {
   const [route, setRoute] = useState(readHash);
@@ -51,6 +66,7 @@ export function App() {
 
   return (
     <div class="app">
+      {isDemo && <DemoBar />}
       <main>{page}</main>
       <nav class="tabbar">
         {TABS.map(([k, icon, label]) => (

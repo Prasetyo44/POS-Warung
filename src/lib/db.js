@@ -1,6 +1,7 @@
 import Dexie from 'dexie';
+import { DB_NAME } from './demo.js';
 
-export const db = new Dexie('kasir-warung');
+export const db = new Dexie(DB_NAME);
 
 db.version(1).stores({
   products: '++id, &barcode, name, category, stock, updatedAt',

@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { Header, Icon, Field, Segmented, Sheet, Empty, useLive } from '../components/ui.jsx';
 import { db, saveSettings, exportAll, importAll, loadDemo, wipeAll, saveProduct, findByBarcode } from '../lib/db.js';
+import { storeKey } from '../lib/demo.js';
 import { rp, toast, confirmDialog, download, toCSV, isoDate, parseNum } from '../lib/utils.js';
 import { pairBluetooth, printTest, bluetoothSupported, connectedPrinterName, effectiveMethod } from '../lib/printer.js';
 import { isNative, PosPrinter } from '../lib/native.js';
@@ -111,7 +112,7 @@ export function Pengaturan({ settings, back }) {
   const backup = async () => {
     const data = await exportAll();
     download(`backup-kasir-${isoDate(Date.now())}.json`, JSON.stringify(data));
-    localStorage.setItem('pos.lastBackup', String(Date.now()));
+    localStorage.setItem(storeKey('pos.lastBackup'), String(Date.now()));
     toast('File backup diunduh');
   };
 
@@ -190,7 +191,7 @@ export function Pengaturan({ settings, back }) {
     input.click();
   };
 
-  const lastBackup = Number(localStorage.getItem('pos.lastBackup') || 0);
+  const lastBackup = Number(localStorage.getItem(storeKey('pos.lastBackup')) || 0);
 
   return (
     <div class="page">
@@ -352,8 +353,8 @@ export function Pengaturan({ settings, back }) {
               onClick={async () => {
                 if (!(await confirmDialog({ title: 'Hapus semua data?', text: 'Barang, transaksi, stok, dan kas akan dihapus permanen. Backup dulu jika perlu.', ok: 'Hapus Semua', danger: true }))) return;
                 await wipeAll();
-                localStorage.removeItem('pos.cart');
-                localStorage.removeItem('pos.held');
+                localStorage.removeItem(storeKey('pos.cart'));
+                localStorage.removeItem(storeKey('pos.held'));
                 toast('Semua data dihapus');
               }}
             >

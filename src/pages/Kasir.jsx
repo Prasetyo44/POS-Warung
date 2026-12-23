@@ -4,10 +4,11 @@ import { Scanner } from '../components/Scanner.jsx';
 import { ProductForm } from '../components/ProductForm.jsx';
 import { db, checkout, findByBarcode, matchesCode } from '../lib/db.js';
 import { rp, num, toast, beep, confirmDialog, fmtTime, shareText } from '../lib/utils.js';
+import { storeKey } from '../lib/demo.js';
 import { printReceipt, receiptText, effectiveMethod } from '../lib/printer.js';
 
-const CART_KEY = 'pos.cart';
-const HOLD_KEY = 'pos.held';
+const CART_KEY = storeKey('pos.cart');
+const HOLD_KEY = storeKey('pos.held');
 const load = (k, d) => {
   try {
     return JSON.parse(localStorage.getItem(k)) ?? d;
